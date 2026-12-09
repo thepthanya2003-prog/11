@@ -1,0 +1,28 @@
+{
+  "University Library Book Card HTML": {
+    "prefix": "unilib-card",
+    "body": [
+      "<div class=\"book-card\">",
+      "  <img src=\"${1:/static/img/covers/default.svg}\" alt=\"${2:Book Title}\">",
+      "  <div class=\"book-info\">",
+      "    <h3 class=\"book-title\">${2:Book Title}</h3>",
+      "    <p class=\"book-author\">${3:Author Name}</p>",
+      "    <p class=\"book-publisher\">${4:Publisher}</p>",
+      "  </div>",
+      "</div>"
+    ],
+    "description": "Insert a University Library book card template"
+  },
+  "University Library Flask API Route": {
+    "prefix": "unilib-route",
+    "body": [
+      "@app.route('/api/${1:endpoint}', methods=['GET'])",
+      "def api_${1:endpoint}():",
+      "    conn = get_db()",
+      "    rows = conn.execute('SELECT * FROM ${2:books}').fetchall()",
+      "    conn.close()",
+      "    return jsonify([dict(r) for r in rows])"
+    ],
+    "description": "Create a Flask + SQLite JSON endpoint for the library"
+  }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>UniLib Offline E-Book Reader v2.1</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; background: #f4f4f6; margin: 0; padding: 24px; color: #222; }
+    .reader-box { max-width: 780px; margin: 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.08); padding: 28px; }
+    h1 { color: #b91c1c; margin-top: 0; font-size: 22px; }
+    textarea { width: 100%; height: 220px; padding: 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px; box-sizing: border-box; }
+    .toolbar { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
+    button { background: #b91c1c; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    button.secondary { background: #374151; }
+    #preview { background: #fffbeb; border: 1px solid #fde68a; padding: 18px; border-radius: 6px; min-height: 120px; line-height: 1.7; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="reader-box">
+    <h1>📖 UniLib Offline E-Book & Note Reader (v2.1)</h1>
+    <p>ปลั๊กอินอ่านบันทึกและเอกสารการเรียนแบบออฟไลน์ สามารถเปิดไฟล์ .txt/.md หรือพิมพ์สรุปเนื้อหาหนังสือที่ยืมมาได้ทันที</p>
+    <div class="toolbar">
+      <input type="file" id="fileInput" accept=".txt,.md,.csv">
+      <button onclick="changeFont(2)">ตัวอักษรใหญ่ +</button>
+      <button onclick="changeFont(-2)" class="secondary">ตัวอักษรเล็ก -</button>
+      <button onclick="toggleNight()" class="secondary">โหมดกลางคืน</button>
+    </div>
+    <textarea id="noteArea" placeholder="วางข้อความจากหนังสือ หรือจดสรุปการอ่านที่นี่..."></textarea>
+    <h3>โหมดอ่านสบายตา</h3>
+    <div id="preview">ข้อความที่วางด้านบนจะแสดงผลที่นี่...</div>
+  </div>
+  <script>
+    let fontSize = 16;
+    const noteArea = document.getElementById('noteArea');
+    const preview = document.getElementById('preview');
+    noteArea.addEventListener('input', () => { preview.textContent = noteArea.value || 'ข้อความที่วางด้านบนจะแสดงผลที่นี่...'; });
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => { noteArea.value = reader.result; preview.textContent = reader.result; };
+      reader.readAsText(f, 'UTF-8');
+    });
+    function changeFont(d) { fontSize = Math.max(12, Math.min(28, fontSize + d)); preview.style.fontSize = fontSize + 'px'; }
+    function toggleNight() {
+      const dark = preview.style.background === 'rgb(31, 41, 55)';
+      preview.style.background = dark ? '#fffbeb' : '#1f2937';
+      preview.style.color = dark ? '#222' : '#f9fafb';
+    }
+  </script>
+</body>
+</html>
