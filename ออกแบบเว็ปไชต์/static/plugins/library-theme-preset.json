@@ -1,0 +1,26 @@
+{
+  "name": "University Library Theme Presets",
+  "version": "1.2.0",
+  "presets": [
+    {
+      "id": "national_crimson",
+      "label": "แดงหอสมุด (ค่าเริ่มต้น)",
+      "primary_color": "#c41212"
+    },
+    {
+      "id": "university_navy",
+      "label": "น้ำเงินกรมท่ามหาวิทยาลัย",
+      "primary_color": "#1e3a8a"
+    },
+    {
+      "id": "emerald_campus",
+      "label": "เขียวแคมปัส",
+      "primary_color": "#047857"
+    },
+    {
+      "id": "royal_purple",
+      "label": "ม่วงวิชาการ",
+      "primary_color": "#6d28d9"
+    }
+  ]
+}

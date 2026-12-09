@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบหลังบ้านแอดมิน | University Library Admin</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    body { background: #f1f5f9; }
+    .admin-shell { display: flex; min-height: 100vh; }
+    .admin-sidebar {
+      width: 245px;
+      background: #1e293b;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      flex-shrink: 0;
+    }
+    .admin-brand {
+      font-size: 16px;
+      font-weight: 700;
+      padding: 0 8px 14px;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 14px;
+    }
+    .admin-nav button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      font-family: inherit;
+    }
+    .admin-nav button:hover,
+    .admin-nav button.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .admin-main {
+      flex: 1;
+      padding: 22px;
+      min-width: 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .stat-num { font-size: 26px; font-weight: 700; color: var(--primary); }
+    .stat-label { font-size: 13px; color: #64748b; }
+    .admin-card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 18px;
+    }
+    .admin-card h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+    .login-gate {
+      max-width: 400px;
+      margin: 70px auto;
+      background: #ffffff;
+      padding: 26px;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+    }
+    .cover-preview {
+      width: 84px;
+      height: 112px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #f8fafc;
+    }
+    .two-col-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 780px) {
+      .admin-shell { flex-direction: column; }
+      .admin-sidebar { width: 100%; }
+      .two-col-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="adminRoot"></div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หอสมุดมหาวิทยาลัย | University Digital Library</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Utility Bar -->
+    <div class="top-utility">
+      <div class="notice-marquee" id="noticeBar">
+        กำลังโหลดประกาศหอสมุด...
+      </div>
+      <div class="utility-right">
+        <div class="lang-switch">
+          <button type="button" id="langThBtn" class="active" onclick="setLang('th')">🇹🇭 ภาษาไทย</button>
+          <span>|</span>
+          <button type="button" id="langEnBtn" onclick="setLang('en')">🇬🇧 English</button>
+        </div>
+        <a href="/admin" class="admin-link-top" data-i18n="admin_panel">⚙ หลังบ้านแอดมิน</a>
+      </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="mainNav">
+      <button type="button" class="active" data-view="home" data-i18n="nav_home">หน้าแรก</button>
+      <button type="button" data-view="bookmarks" data-i18n="nav_bookmarks">รายการบันทึก</button>
+      <button type="button" data-view="borrows" data-i18n="nav_borrows">รายการยืมหนังสือ</button>
+      <button type="button" data-view="profile" data-i18n="nav_profile">ข้อมูลส่วนตัว</button>
+      <button type="button" data-view="plugins" data-i18n="nav_plugins">ดาวน์โหลด / ปลั๊กอิน</button>
+      <button type="button" data-view="guide" data-i18n="nav_guide">คู่มือการใช้</button>
+      <button type="button" data-view="contact" data-i18n="nav_contact">ติดต่อเรา</button>
+    </nav>
+
+    <!-- Search Strip -->
+    <div class="search-strip">
+      <input type="text" id="searchInput" placeholder="ค้นหาชื่อหนังสือ, ผู้แต่ง, สำนักพิมพ์, ISBN...">
+      <button type="button" class="btn-primary" id="searchBtn" data-i18n="btn_search">ค้นหา</button>
+      <button type="button" class="btn-secondary" id="advSearchToggle" data-i18n="btn_adv_search">ค้นหาแบบละเอียด</button>
+    </div>
+
+    <!-- Advanced Search Panel -->
+    <div class="advanced-search-panel" id="advSearchPanel">
+      <label>หมวดหมู่:
+        <select id="advCategory">
+          <option value="">ทุกหมวดหมู่</option>
+        </select>
+      </label>
+      <label>ชนิดหนังสือ:
+        <select id="advBookType">
+          <option value="">ทุกชนิด</option>
+        </select>
+      </label>
+      <label style="display:flex;align-items:center;gap:4px;">
+        <input type="checkbox" id="advAvailableOnly"> เฉพาะเล่มที่ว่างให้ยืม
+      </label>
+      <button type="button" class="btn-primary" id="advApplyBtn">กรองผลลัพธ์</button>
+      <button type="button" class="btn-secondary" id="advResetBtn">ล้างตัวกรอง</button>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <img id="bannerImg" src="/static/img/banner_default.svg" alt="University Library Banner">
+      <div class="hero-overlay">
+        <h1 id="bannerTitle">หอสมุดมหาวิทยาลัย</h1>
+        <p id="bannerSubtitle">ระบบสืบค้นและยืม-คืนหนังสือออนไลน์ สำหรับนักศึกษาและบุคลากร</p>
+      </div>
+      <div class="hero-dots" id="heroDots">
+        <button type="button" class="active" onclick="switchSlide(0)">1</button>
+        <button type="button" onclick="switchSlide(1)">2</button>
+        <button type="button" onclick="switchSlide(2)">3</button>
+      </div>
+    </section>
+
+    <!-- 2-Column Content -->
+    <div class="content-layout">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <!-- User Login / Status Card -->
+        <div class="side-card">
+          <div class="side-card-header" data-i18n="side_user_system">ระบบผู้ใช้</div>
+          <div class="side-card-body" id="userSidebarBody">
+            <!-- Populated by main.js -->
+          </div>
+        </div>
+
+        <!-- Book Categories -->
+        <div class="side-card">
+          <div class="side-card-header" data-i18n="side_categories">หมวดหนังสือ</div>
+          <div class="side-card-body">
+            <ul class="side-list" id="categoryList"></ul>
+          </div>
+        </div>
+
+        <!-- Book Types -->
+        <div class="side-card">
+          <div class="side-card-header" data-i18n="side_book_types">ชนิดหนังสือ</div>
+          <div class="side-card-body">
+            <ul class="side-list" id="bookTypeList"></ul>
+          </div>
+        </div>
+
+        <!-- Top 5 Popular Books -->
+        <div class="side-card">
+          <div class="side-card-header" data-i18n="side_top5">5 อันดับหนังสือยอดนิยม</div>
+          <div class="side-card-body" id="top5List"></div>
+        </div>
+
+        <!-- Downloadable Plugins Box -->
+        <div class="side-card">
+          <div class="side-card-header" data-i18n="side_plugins">ปลั๊กอิน &amp; ดาวน์โหลด</div>
+          <div class="side-card-body" id="sidebarPlugins"></div>
+        </div>
+      </aside>
+
+      <!-- Main Right Area -->
+      <main class="main-area" id="mainArea">
+        <!-- Rendered dynamically by main.js -->
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a onclick="navigateTo('home')">หน้าแรก</a> |
+        <a onclick="navigateTo('bookmarks')">รายการบันทึก</a> |
+        <a onclick="navigateTo('borrows')">รายการยืมหนังสือ</a> |
+        <a onclick="navigateTo('profile')">ข้อมูลส่วนตัว</a> |
+        <a onclick="navigateTo('plugins')">ดาวน์โหลด / ปลั๊กอิน</a> |
+        <a onclick="navigateTo('guide')">คู่มือการใช้</a> |
+        <a onclick="navigateTo('contact')">ติดต่อเรา</a> |
+        <a href="/admin">หลังบ้านแอดมิน</a>
+      </div>
+      <div id="footerCopy">
+        Copyright © 2026 สำนักหอสมุดมหาวิทยาลัย • เชื่อมต่อฐานข้อมูล SQLite &amp; แก้ไขได้ใน VS Code
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
